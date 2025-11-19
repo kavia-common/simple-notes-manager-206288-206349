@@ -1,82 +1,77 @@
-# Lightweight React Template for KAVIA
+# Ocean Notes – Simple React Notes App
 
-This project provides a minimal React template with a clean, modern UI and minimal dependencies.
+A modern, responsive Notes application using React. Create, edit, search, and manage your notes with a beautiful Ocean Professional theme. All notes are **persisted in your browser** using localStorage.
+
+---
 
 ## Features
 
-- **Lightweight**: No heavy UI frameworks - uses only vanilla CSS and React
-- **Modern UI**: Clean, responsive design with KAVIA brand styling
-- **Fast**: Minimal dependencies for quick loading times
-- **Simple**: Easy to understand and modify
+- **Two-pane layout**: Sidebar shows all notes; main panel for edit/view
+- **Create/Edit/Delete**: Make new notes, update their content, or delete as needed
+- **Persistent**: Notes are **saved in your browser** (localStorage) — survive reloads and restarts
+- **Search**: Instant search filtering by title and content
+- **Keyboard accessible**: Full tab/arrow navigation, focus outlines, ARIA for accessibility
+- **Responsive**: Layout adapts—sidebar collapses on small/mobile
+- **Autosave**: Changes to notes are saved instantly as you type
+- **Ocean Professional Theme**: Clean look, blue gradients, gold accents, rounded corners, soft shadows
+- **Theme Toggle**: Switch between light/dark using the ☀️/🌙 button
 
-## Getting Started
+---
 
-In the project directory, you can run:
+## How Notes are Stored
 
-### `npm start`
+- **LocalStorage:** All notes are stored under the key `"notes.v1"` in your browser's local storage.
+- **Data Model:**
+  ```json
+  {
+    "id": "string (uuid or timestamp)",
+    "title": "string",
+    "content": "string",
+    "updatedAt": "number (timestamp in ms)"
+  }
+  ```
+- **Important:** If you clear browser storage/cookies/data, **your notes will be lost**. No data is synced to the cloud or sent to a backend.
 
-Runs the app in development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+## Running the App
 
-### `npm test`
+1. Install dependencies if needed:
+   ```
+   npm install
+   ```
+2. Start in development mode:
+   ```
+   npm start
+   ```
+   Open [http://localhost:3000](http://localhost:3000)
 
-Launches the test runner in interactive watch mode.
+3. Build for production:
+   ```
+   npm run build
+   ```
 
-### `npm run build`
+---
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+## Keyboard Tips
+
+- **Tab/Shift+Tab** cycles through all interactive controls (sidebar, editor, buttons).
+- **Enter/Space** on a note selects it.
+- **Delete/Backspace** on a selected note or delete button removes that note.
+- **Theme Toggle:** Use the ☀️/🌙 button or keyboard tab to quickly switch themes.
+
+## Limitations
+
+- **Persistence is local:** Your notes are saved *only* in your browser.
+- **Clearing your browser storage** or using a different browser/device will wipe notes.
+- **No Markdown preview**: Content is plain text (but markdown-ready).
+- **Not connected to any backend** or external service.
+
+---
 
 ## Customization
 
-### Colors
+- Colors are defined as CSS variables in `src/App.css` for easy theming.
+- You can extend the UI by adding new components in the `src/components/` folder, or adjust note saving logic in `src/hooks/useNotes.js`.
 
-The main brand colors are defined as CSS variables in `src/App.css`:
+---
 
-```css
-:root {
-  --kavia-orange: #E87A41;
-  --kavia-dark: #1A1A1A;
-  --text-color: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --border-color: rgba(255, 255, 255, 0.1);
-}
-```
-
-### Components
-
-This template uses pure HTML/CSS components instead of a UI framework. You can find component styles in `src/App.css`. 
-
-Common components include:
-- Buttons (`.btn`, `.btn-large`)
-- Container (`.container`)
-- Navigation (`.navbar`)
-- Typography (`.title`, `.subtitle`, `.description`)
-
-## Learn More
-
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Made with ❤️ and the Ocean Professional palette!
